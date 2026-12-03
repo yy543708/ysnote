@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import Section from '../components/Section.astro';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" id="theme-color" content="#f4f3ef" />
+    <script is:inline>
+      // 첫 화면이 그려지기 전에 테마를 적용해 깜빡임을 막는다
+      (function () {
+        var t;
+        try {
+          t = JSON.parse(localStorage.getItem('ysnote:prefs') || '{}').theme;
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.getElementById('theme-color').setAttribute('content', t === 'dark' ? '#141517' : '#f4f3ef');
+      })();
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="일일·캘린더·상시 메모를 한 화면에서" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>YS Note</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="clock" aria-live="off">
+          <div class="clock-date" id="clock-date">&nbsp;</div>
+          <div class="clock-time"><span class="clock-ampm" id="clock-ampm"></span><span id="clock-hm">--:--</span><span class="clock-ss" id="clock-ss"></span></div>
+        </div>
+        <div class="top-actions">
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="다크 모드로 전환"></button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="메뉴 열기">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          <span class="dot-badge" id="menu-badge" hidden></span>
+        </button>
+        </div>
+      </header>
+
+      <main class="board" id="board">
+        <Section type="daily" title="일일 메모" sub="" subId="daily-sub" />
+        <Section type="calendar" title="캘린더 메모" />
+        <Section type="always" title="상시 메모" />
+      </main>
+
+      <div class="dock" id="dock" role="button" tabindex="0" aria-label="캘린더 열기 (위로 스와이프)">
+        <span class="dock-grip"></span>
+        <span class="dock-label">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
+          위로 밀어 캘린더
+        </span>
+      </div>
+    </div>
+
+    <div class="cal-scrim" id="cal-scrim"></div>
+    <section class="cal-sheet" id="cal-sheet" aria-hidden="true" aria-label="캘린더">
+      <div class="cal-grip" id="cal-grip">
+        <span class="grabber"></span>
+        <div class="cal-head">
+          <button type="button" class="icon-btn" id="cal-prev" aria-label="이전 달">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+          </button>
+          <h2 class="cal-month" id="cal-month"></h2>
+          <button type="button" class="icon-btn" id="cal-next" aria-label="다음 달">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+          <span class="spacer"></span>
+          <button type="button" class="chip" id="cal-today">오늘</button>
+          <button type="button" class="icon-btn" id="cal-close" aria-label="캘린더 닫기">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cal-scroll" id="cal-scroll">
+        <div class="cal-weekdays" id="cal-weekdays"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-day">
+          <div class="cal-day-head">
+            <h3 id="cal-day-title"></h3>
+            <button type="button" class="btn btn-primary btn-sm" id="cal-add">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+              메모 추가
+            </button>
+          </div>
+          <ul class="memo-list" id="cal-day-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      import '../scripts/app.ts';
+    </script>
+  </body>
+</html>

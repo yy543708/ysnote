@@ -1,0 +1,25 @@
+---
+interface Props {
+  type: 'daily' | 'calendar' | 'always';
+  title: string;
+  sub?: string;
+  subId?: string;
+}
+const { type, title, sub, subId } = Astro.props;
+---
+
+<section class="sec" data-type={type} aria-label={title}>
+  <header class="sec-head">
+    <button type="button" class="sec-title" aria-label={`${title} 전체 보기`}>
+      <span class={`type-dot dot-${type}`}></span>
+      <h2>{title}</h2>
+      <span class="sec-count"></span>
+      {sub !== undefined && <span class="sec-sub" id={subId}>{sub}</span>}
+    </button>
+    <button type="button" class="icon-btn sec-add" aria-label={`${title} 추가`}>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+  </header>
+  <ul class="sec-list memo-list"></ul>
+  <button type="button" class="sec-more" hidden></button>
+</section>
